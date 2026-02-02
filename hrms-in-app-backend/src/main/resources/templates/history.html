@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search History</title>
+</head>
+<body>
+    <h2>Search History</h2>
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Search Text</th>
+                <th>Searched At</th>
+            </tr>
+        </thead>
+        <tbody id="historyTable"></tbody>
+    </table>
+
+    <script>
+        fetch("http://localhost:8080/api/history")
+            .then(res => res.json())
+            .then(data => {
+                const tbody = document.getElementById("historyTable");
+                data.forEach(item => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>${item.id}</td>
+                        <td>${item.searchText}</td>
+                        <td>${item.searchedAt}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            })
+            .catch(err => console.log(err));
+    </script>
+</body>
+</html>

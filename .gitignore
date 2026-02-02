@@ -1,0 +1,22 @@
+# React
+node_modules/
+build/
+dist/
+
+# Spring Boot
+target/
+*.log
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# System folders (NEVER TRACK)
+AppData/
